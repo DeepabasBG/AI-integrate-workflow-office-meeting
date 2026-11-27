@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule &amp; Meeting Form — Priority Mail Dispatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fecaca;
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .card-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .status-chip.ready .status-dot {
+      background: #10b981;
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      margin-bottom: 5px;
+    }
+
+    .label-hint {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.77rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    input.is-invalid, textarea.is-invalid, select.is-invalid {
+      border-color: var(--danger);
+      background: #fffafa;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .field-error {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--danger);
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    textarea.directory-box {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    textarea.notes-box {
+      min-height: 155px;
+      resize: vertical;
+    }
+
+    textarea.summary-input {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .manual-task-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .manual-task-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 13px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .manual-task-card.has-error {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .manual-task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .btn-remove-row {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .btn-remove-row:hover {
+      text-decoration: underline;
+    }
+
+    .manual-task-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--navy-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #eef2f6;
+      border-color: #94a3b8;
+    }
+
+    .btn-ghost {
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      padding: 7px 13px;
+      font-size: 0.81rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+
+    .btn-send {
+      background: var(--success);
+      color: #ffffff;
+      border: 1px solid var(--success);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-send:hover:not(:disabled) {
+      background: var(--success-hover);
+      border-color: var(--success-hover);
+    }
+
+    .btn-send:disabled, .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert-error {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .dispatch-banner {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: 11px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .dispatch-banner h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .dispatch-log-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .dispatch-log-list li {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+    }
+
+    .preview-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .preview-link:hover {
+      text-decoration: underline;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .kpi-value.high { color: #b91c1c; }
+    .kpi-value.med { color: #b45309; }
+    .kpi-value.low { color: #047857; }
+
+    .section-block {
+      margin-top: 22px;
+    }
+
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-label h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .summary-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--navy-soft);
+    }
+
+    .decision-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .decision-list li {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .decision-check {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+
+    .mail-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .mail-status-pill.sent {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .mail-status-pill.not-sent {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .mail-status-pill.failed {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .owner-email {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .badge-priority {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-priority.High {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .badge-priority.Medium {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-priority.Low {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .email-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .email-meta {
+      padding: 12px 16px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--navy-soft);
+      display: grid;
+      gap: 4px;
+    }
+
+    .email-body {
+      margin: 0;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .history-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .history-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .history-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .count-chip {
+      background: #e2e8f0;
+      color: var(--navy-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 72px 28px;
+      color: var(--text-muted);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.12rem;
+    }
+
+    .empty-state p {
+      margin: 0;
+      max-width: 470px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="workspace-grid">
+      <div>
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h1 class="card-title">Schedule &amp; Meeting Form</h1>
+              <p class="card-subtitle">Choose Manual Form or Dynamic Form to dispatch priority emails</p>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            <span id="smtpStatus" class="status-chip">
+              <span class="status-dot"></span>
+              <span id="smtpStatusText">Checking mail...</span>
+            </span>
+            <span id="serviceStatus" class="status-chip">
+              <span class="status-dot"></span>
+              <span id="serviceStatusText">Checking workspace...</span>
+            </span>
+          </div>
+
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" id="tabManual" role="tab" aria-selected="true">Manual Form</button>
+            <button type="button" class="mode-tab" id="tabDynamic" role="tab" aria-selected="false">Dynamic Form</button>
+          </div>
+
+          <div class="field">
+            <label for="meetingTitle">Meeting Title <span class="req-star">*</span></label>
+            <input id="meetingTitle" type="text" required placeholder="e.g., Q4 Release Readiness Sync" />
+            <div class="field-error" id="err-meetingTitle">Meeting Title is required.</div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="meetingSchedule">Schedule / Date &amp; Time <span class="req-star">*</span></label>
+              <input id="meetingSchedule" type="text" required placeholder="e.g., Fri, Nov 27 · 11:00 AM" />
+              <div class="field-error" id="err-meetingSchedule">Schedule / Date &amp; Time is required.</div>
+            </div>
+            <div class="field">
+              <label for="teamContext">Department / Team <span class="req-star">*</span></label>
+              <input id="teamContext" type="text" required placeholder="e.g., Engineering &amp; Product" />
+              <div class="field-error" id="err-teamContext">Department / Team is required.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="recipientEmails">
+              Team Summary Recipients <span class="req-star">*</span>
+              <span class="label-hint">(Comma-separated email addresses)</span>
+            </label>
+            <input id="recipientEmails" type="text" required placeholder="e.g., team-leads@company.com, pm@company.com" />
+            <div class="field-error" id="err-recipientEmails">At least one valid recipient email is required.</div>
+          </div>
+
+          <form id="manualForm" novalidate>
+            <div class="field">
+              <label for="manualSummary">Executive Summary <span class="req-star">*</span></label>
+              <textarea id="manualSummary" class="summary-input" required placeholder="Enter concise meeting summary..."></textarea>
+              <div class="field-error" id="err-manualSummary">Executive Summary is required.</div>
+            </div>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <label style="margin:0;">Employee Task Assignments <span class="req-star">*</span></label>
+                <button type="button" class="btn-ghost" id="addManualRowBtn">+ Add Employee Task</button>
+              </div>
+              <div id="manualTaskList" class="manual-task-list"></div>
+              <div class="field-error" id="err-manualTasks">All fields inside every Employee Task card are required.</div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="manualPreviewBtn">Preview Plan</button>
+              <button type="submit" class="btn-send" id="manualSendBtn">Send Priority Emails</button>
+              <button type="button" class="btn-secondary" id="clearManualBtn">Reset</button>
+            </div>
+          </form>
+
+          <form id="dynamicForm" style="display: none;" novalidate>
+            <div class="field">
+              <label for="employeeDirectory">
+                Employee Email Directory <span class="req-star">*</span>
+                <span class="label-hint">(Name: email@company.com)</span>
+              </label>
+              <textarea id="employeeDirectory" class="directory-box" required placeholder="Karan: karan@company.com&#10;Farhan: farhan@company.com&#10;Nisha: nisha@company.com"></textarea>
+              <div class="field-error" id="err-employeeDirectory">Employee Email Directory is required.</div>
+            </div>
+
+            <div class="field">
+              <label for="meetingNotes">Dynamic Meeting Notes / Transcript <span class="req-star">*</span></label>
+              <textarea id="meetingNotes" class="notes-box" required placeholder="Paste unstructured meeting notes, decisions, employee names, priorities, and deadlines..."></textarea>
+              <div class="field-error" id="err-meetingNotes">Meeting Notes are required.</div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="dynamicPreviewBtn">Preview Plan</button>
+              <button type="submit" class="btn-send" id="dynamicSendBtn">Process &amp; Send Priority Emails</button>
+              <button type="button" class="btn-secondary" id="clearDynamicBtn">Reset</button>
+            </div>
+          </form>
+
+          <div id="errorBox" class="alert-error" style="display: none;"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div>
+              <h2 class="card-title" style="font-size: 1rem;">Recent Meetings</h2>
+              <p class="card-subtitle">Click any saved session to review</p>
+            </div>
+            <span class="count-chip" id="historyCount">0 saved</span>
+          </div>
+          <div id="historyList">
+            <p class="muted" style="margin: 10px 0 0;">No meetings processed yet.</p>
+          </div>
+        </section>
+      </div>
+
+      <div id="outputPanel">
+        <section class="card empty-state">
+          <div class="empty-icon">&#9993;</div>
+          <h3>Manual &amp; Dynamic Priority Mail Dispatch</h3>
+          <p>Use the <strong>Manual Form</strong> to assign tasks directly to employees with <strong>High</strong>, <strong>Medium</strong>, or <strong>Low</strong> priority—or switch to the <strong>Dynamic Form</strong> to parse free-form meeting notes—and dispatch emails in strict priority order.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
